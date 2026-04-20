@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Outfit:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", sans-serif;
+  --font-serif: "Outfit", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-terra-bg: #0A0C0A;
+  --color-terra-surface: #141A14;
+  --color-terra-ink: #E6E8E6;
+  --color-terra-primary: #8EB69B;
+  --color-terra-accent: #C49F5D;
+  --color-terra-border: #1D241D;
+}
+
+@layer base {
+  body {
+    @apply bg-terra-bg text-terra-ink font-sans;
+  }
+}
+
+@layer utilities {
+  .serif, .font-display {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+  }
+  
+  .tracking-widest, .tracking-\[0\.2em\] {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  
+  .card-shadow {
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  }
+  
+  .globe-mesh {
+    background-image: radial-gradient(circle at 50% 50%, rgba(142, 182, 155, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .animate-spin-slow {
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
